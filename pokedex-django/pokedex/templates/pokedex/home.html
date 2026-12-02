@@ -1,0 +1,33 @@
+{% extends "pokedex/base.html" %}
+{% block conteudo %}
+<h1>Pokédex</h1>
+
+<form class="busca" method="get">
+  <input type="text" name="busca" placeholder="Nome ou número (ex.: pikachu, 25)">
+  <button class="btn" type="submit">Buscar</button>
+</form>
+
+{% if erro %}<div class="erro">{{ erro }}</div>{% endif %}
+
+{% if pokemons %}
+  <div class="grid">
+    {% for p in pokemons %}
+      <a class="card" href="{% url 'detalhe' p.nome %}">
+        <img class="contain" src="{{ p.imagem }}" alt="{{ p.nome }}" loading="lazy">
+        <div class="info">
+          <h3>{{ p.nome }}</h3>
+          <small>#{{ p.id }}</small>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+
+  <div class="paginas">
+    {% if anterior %}<a class="btn sec" href="?pagina={{ anterior }}">&larr; Anterior</a>{% endif %}
+    <span>Página {{ pagina }} de {{ total_paginas }}</span>
+    {% if proxima %}<a class="btn sec" href="?pagina={{ proxima }}">Próxima &rarr;</a>{% endif %}
+  </div>
+{% elif not erro %}
+  <p>Nenhum Pokémon nesta página.</p>
+{% endif %}
+{% endblock %}

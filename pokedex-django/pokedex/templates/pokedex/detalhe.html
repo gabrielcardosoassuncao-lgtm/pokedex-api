@@ -1,0 +1,28 @@
+{% extends "pokedex/base.html" %}
+{% block conteudo %}
+<a class="btn sec" href="{% url 'home' %}">&larr; Voltar</a>
+{% if erro %}
+  <div class="erro" style="margin-top:20px">{{ erro }}</div>
+{% else %}
+  <div class="detalhe">
+    <img src="{{ pokemon.imagem }}" alt="{{ pokemon.nome }}">
+    <div>
+      <h1 style="text-transform:capitalize">{{ pokemon.nome }} <small style="color:var(--suave)">#{{ pokemon.id }}</small></h1>
+      {% for t in pokemon.tipos %}<span class="badge">{{ t }}</span>{% endfor %}
+      <dl style="margin-top:16px">
+        <dt>Altura</dt><dd>{{ pokemon.altura }} m</dd>
+        <dt>Peso</dt><dd>{{ pokemon.peso }} kg</dd>
+        <dt>Habilidades</dt><dd style="text-transform:capitalize">{{ pokemon.habilidades|join:", " }}</dd>
+      </dl>
+      <h3>Status base</h3>
+      {% for s in pokemon.stats %}
+        <div class="stat">
+          <span>{{ s.nome }}</span>
+          <strong>{{ s.valor }}</strong>
+          <div class="barra"><i style="width:{% widthratio s.valor 255 100 %}%"></i></div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

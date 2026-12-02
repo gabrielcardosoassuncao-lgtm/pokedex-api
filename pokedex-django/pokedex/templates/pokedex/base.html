@@ -1,0 +1,25 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Pokédex Django{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'pokedex/estilo.css' %}">
+</head>
+<body>
+  <header>
+    <a class="logo" href="{% url 'home' %}">Pokédex Django</a>
+    <nav>
+      <a href="{% url 'home' %}">Início</a>
+      <a href="{% url 'sobre' %}">Sobre</a>
+    </nav>
+  </header>
+  <main>
+    {% block conteudo %}{% endblock %}
+  </main>
+  <footer>
+    Dados fornecidos por <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokeAPI</a>
+    &middot; <a href="{% url 'sobre' %}">Sobre o projeto</a>
+  </footer>
+</body>
+</html>
